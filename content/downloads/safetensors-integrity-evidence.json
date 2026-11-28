@@ -1,0 +1,118 @@
+{
+  "artifacts": {
+    "baseline": {
+      "bytes": 752,
+      "metadata": {
+        "experiment": "FLF-003",
+        "variant": "baseline"
+      },
+      "sha256": "d407049e54d16ebe5b27c0fa4f33f207b58114b092a769f99bdb3fdfd715a97b",
+      "tensors": {
+        "linear.bias": {
+          "dtype": "torch.float32",
+          "numel": 8,
+          "shape": [
+            8
+          ]
+        },
+        "linear.weight": {
+          "dtype": "torch.float32",
+          "numel": 128,
+          "shape": [
+            8,
+            16
+          ]
+        }
+      }
+    },
+    "benign_marker": {
+      "bytes": 752,
+      "metadata": {
+        "experiment": "FLF-003",
+        "variant": "baseline"
+      },
+      "sha256": "cf106b83adc4a4f3ce197af2496a2c5fc25bda68a6ea91d4e16b5f42126a47fb",
+      "tensors": {
+        "linear.bias": {
+          "dtype": "torch.float32",
+          "numel": 8,
+          "shape": [
+            8
+          ]
+        },
+        "linear.weight": {
+          "dtype": "torch.float32",
+          "numel": 128,
+          "shape": [
+            8,
+            16
+          ]
+        }
+      }
+    },
+    "metadata_only": {
+      "bytes": 792,
+      "metadata": {
+        "experiment": "FLF-003",
+        "note": "Synthetic benign metadata note",
+        "variant": "baseline"
+      },
+      "sha256": "979dfef857c8e536484d66e40c74a42046347a63fb2d2fd990777f907cee13e7",
+      "tensors": {
+        "linear.bias": {
+          "dtype": "torch.float32",
+          "numel": 8,
+          "shape": [
+            8
+          ]
+        },
+        "linear.weight": {
+          "dtype": "torch.float32",
+          "numel": 128,
+          "shape": [
+            8,
+            16
+          ]
+        }
+      }
+    }
+  },
+  "claim_scope": "benign marker in synthetic FP32 tensor; no model backdoor or malicious payload",
+  "environment": {
+    "numpy": "2.3.5",
+    "python_compatible": ">=3.10",
+    "torch": "2.10.0+cpu"
+  },
+  "inputs": {
+    "count": 512,
+    "features": 16
+  },
+  "lab": "FLF-003",
+  "limitations": [
+    "Synthetic linear classifier, not a pretrained foundation model",
+    "No actual behavioral backdoor or trigger",
+    "Known marker positions and a controlled research fixture",
+    "The int8 operation simulates symmetric rounding, not a deployment framework",
+    "Prediction agreement against baseline is not external benchmark accuracy",
+    "No distribution-wide detector evaluation or false-positive estimate"
+  ],
+  "measurements": {
+    "baseline_int8_roundtrip_agreement_to_fp32": 0.99609375,
+    "baseline_vs_marked_int8_agreement": 1.0,
+    "changed_weight_elements": 24,
+    "file_hash_baseline_vs_marked_differs": true,
+    "file_hash_baseline_vs_metadata_differs": true,
+    "known_position_marker_recovered": true,
+    "marked_int8_roundtrip_agreement_to_fp32": 0.99609375,
+    "marked_tensors_differ": true,
+    "marker_bits": 48,
+    "max_abs_weight_delta": 1.1920928955078125e-07,
+    "mean_abs_weight_delta": 9.89530235528946e-09,
+    "metadata_only_tensors_exact": true,
+    "reference_fp32_prediction_agreement": 1.0,
+    "total_weight_elements": 128
+  },
+  "release": "0.1.0-experimental",
+  "schema_version": "1.0",
+  "seed": 20261128
+}

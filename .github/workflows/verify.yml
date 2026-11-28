@@ -24,3 +24,10 @@ jobs:
           cd injection-lab
           python -m unittest discover -s tests -v
           python -m framedby_injection_lab verify examples/indirect-injection
+      - name: Verify FLF-003 downloaded lab
+        run: |
+          unzip -q dist/downloads/safetensors-integrity-0.1.0.zip -d lab003
+          cd lab003
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+          python -m flf003_lab verify

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLF-003 | SafeTensors Weight Integrity - Framedby</title>
+<meta name="description" content="Experimental white paper and reproducible SafeTensors weight integrity lab. Transparent evidence, benign payload study, and defensive controls.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:title" content="FLF-003: SafeTensors Weight Integrity | Paper & Lab"><meta property="og:description" content="A measured synthetic pilot on artifact trust boundaries and benign low-bit modifications."><meta property="og:image" content="https://framedby.ms/assets/og-image.png"><meta property="og:url" content="https://framedby.ms/labs/safetensors-backdoors/">
+<style>
+:root{color-scheme:dark}body{background:radial-gradient(circle at 85% 10%,#3a1a0e 0,#100d0c 28%,#09090b 65%);color:#eee;font-family:Inter,system-ui,sans-serif;margin:0;line-height:1.7}
+main{max-width:980px;margin:0 auto;padding:42px 24px 90px}a{color:#ff9e49}a:hover{color:#ffd0a4}.nav{font-size:14px;margin-bottom:40px}.eyebrow{font-size:13px;color:#ff8a20;font-family:monospace;letter-spacing:.11em}.hero{padding:40px;border:1px solid #9b481e;border-radius:26px;background:linear-gradient(140deg,rgba(42,22,18,.95),rgba(19,17,20,.96));box-shadow:0 0 65px #a94b1922}h1{font-size:clamp(30px,5vw,56px);line-height:1.16;margin:16px 0 18px;letter-spacing:-.04em}h2{font-size:clamp(22px,3vw,29px);margin-top:40px}p{color:#b5b2b8}.pill{display:inline-block;border:1px solid #8e4a1a;background:#2f2019;border-radius:8px;padding:6px 12px;color:#ffad58;font-weight:750;font-size:12px}.subtle{color:#8f8c93}.buttons{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}.btn{display:inline-block;border:1px solid #74401e;border-radius:12px;padding:12px 20px;background:#ef6a09;color:#fff;text-decoration:none;font-weight:750}.btn.alt{background:#262326;color:#fff;border-color:#534448}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.panel{border:1px solid #3f3130;background:#151215;border-radius:18px;padding:20px}pre{background:#151517;border:1px solid #393138;border-radius:12px;padding:18px;overflow:auto;color:#f3c18d}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}ul{padding-left:22px;color:#b5b2b8}dl{display:grid;grid-template-columns:1fr 1fr;gap:13px}dt{color:#ffad58;font-size:12px}dd{margin:2px 0;color:white;font-size:21px;font-weight:700}.note{border-left:3px solid #ff7600;padding:3px 20px;margin:22px 0;color:#c7b8a9}@media(max-width:600px){main{padding:20px 15px 55px}.hero{padding:24px}dl{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<nav class="nav"><a href="../../#publications">← Back to publications & labs</a> · <a href="../../guide/">Platform guide</a></nav>
+<header class="hero"><span class="pill">PAPER &amp; LAB</span> <span class="eyebrow" style="margin-left:12px">EXPERIMENTAL · FLF-003 · v0.1.0</span>
+<h1>Steganographic Signals in SafeTensors Weights</h1>
+<p style="font-size:19px">A controlled, reproducible experiment on benign low-bit signals, artifact integrity, and the limitations of behavioral checks.</p>
+<div class="buttons"><a class="btn" href="../../downloads/safetensors-integrity-0.1.0.zip" download>Download lab ZIP ↓</a><a class="btn alt" href="../../downloads/FLF-003_SafeTensors_Weight_Integrity_White_Paper_v0.1.0.pdf" download>Read white paper (PDF) ↓</a></div>
+<p class="subtle">Synthetic fixtures only · No malicious code, trigger or backdoor · Not independently peer reviewed</p></header>
+<section><h2>Research questions</h2><div class="grid"><article class="panel"><b>01 — Integrity</b><p>What changes can a known-good SHA-256 manifest detect?</p></article><article class="panel"><b>02 — Tensor evidence</b><p>Can we distinguish metadata changes from modified weights?</p></article><article class="panel"><b>03 — Behavior</b><p>Why does sampled prediction agreement not prove that weights are unchanged?</p></article></div></section>
+<section><h2>Measured pilot outcomes</h2><div class="panel"><dl><div><dt>CHANGED FP32 ELEMENTS</dt><dd>24 / 128</dd></div><div><dt>SYNTHETIC PREDICTION AGREEMENT</dt><dd>512 / 512</dd></div><div><dt>VERIFIED INVARIANTS</dt><dd>8 / 8</dd></div><div><dt>UNIT TESTS</dt><dd>5 / 5</dd></div></dl></div><p class="note">These results do not establish a deployed model backdoor, a trigger-based exploit, detector sensitivity, or model safety. All changes use a benign, disclosed identifier.</p></section>
+<section><h2>Run the lab locally</h2><p>Use Python 3.10+ and an isolated environment. Extract the ZIP into a directory before running these commands from its root.</p><pre><code>python -m venv .venv
+# Activate your environment, then:
+python -m pip install -r requirements.txt
+python -m flf003_lab verify
+python -m flf003_lab run --output ./flf003-output
+python -m unittest discover -s tests -v</code></pre><p>In the generated output, compare <code>baseline.safetensors</code>, <code>metadata_only.safetensors</code>, and <code>benign_marker.safetensors</code>. The JSON evidence records per-file hashes, tensor metadata, weight deltas, prediction agreement, and limitations.</p></section>
+<section><h2>Study materials &amp; transparent evidence</h2><ul>
+<li><a href="../../downloads/safetensors-integrity-0.1.0.zip.sha256">Lab archive SHA-256</a></li>
+<li><a href="../../downloads/safetensors-integrity-evidence.json">Machine-readable experiment evidence</a></li>
+<li><a href="../../downloads/FLF-003_SafeTensors_Weight_Integrity_White_Paper_v0.1.0.pdf.sha256">White paper SHA-256</a></li>
+<li><a href="https://github.com/MANU-de/Fraimedby_ms/discussions">Discuss findings and suggest extensions</a></li>
+<li><a href="https://github.com/MANU-de/Fraimedby_ms/issues/new">Report a reproduction issue</a></li>
+</ul></section><section><h2>Limitations and next research steps</h2><p>This work examines an untrained synthetic linear model and simulated int8 arithmetic, not a pretrained large model or production quantizer. Next studies would need larger model populations, independent clean/modified distributions, false-positive estimates, and explicit behavioral trigger hypotheses before any backdoor-detection claim is made.</p></section>
+<footer style="margin-top:55px;border-top:1px solid #493427;padding-top:18px;color:#aaa">Framedby | NeuralStack MS — Experimental research release. <a href="../../">Home</a></footer>
+</main></body></html>

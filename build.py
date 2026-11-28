@@ -47,6 +47,20 @@ def https(value):
 
 
 def card(lab, number):
+    if lab.get("paper"):
+        tags = "".join(f'<span>{text(tag)}</span>' for tag in lab["topics"])
+        return (
+            f'<article data-topics="{text("|".join(lab["topics"]))}" class="framedby-lab-card framedby-paper-card">'
+            '<div class="framedby-lab-top"><span class="framedby-lab-number">PAPER &amp; LAB</span>'
+            f'<span class="framedby-lab-status" data-status="{text(lab["status"])}">{text(lab["status"])} · PDF White Paper</span></div>'
+            f'<h3 class="framedby-lab-title">{text(lab["title"])}</h3>'
+            f'<p class="framedby-lab-summary">{text(lab["summary"])}</p>'
+            f'<div class="framedby-lab-tags">{tags}</div>'
+            '<div class="framedby-lab-bottom">'
+            f'<span class="framedby-lab-runtime">Approx. {int(lab["minutes"])} min · Synthetic</span>'
+            f'<a class="framedby-lab-cta" href="labs/{text(lab["slug"])}/">Inspect Research &rarr;</a>'
+            '</div></article>'
+        )
     status = text(lab["status"])
     topics = text("|".join(lab["topics"]))
     title = text(lab["title"])
@@ -97,6 +111,21 @@ def build():
         if not lab.get("bundle"):
             continue
         slug = lab["slug"]
+        if lab.get("paper"):
+            bundle_file = CONTENT / "downloads" / lab["bundle"]
+            paper_file = CONTENT / "downloads" / lab["paper"]
+            for asset in (bundle_file, paper_file):
+                expected_file = asset.with_name(asset.name + ".sha256")
+                expected_hash = expected_file.read_text(encoding="ascii").split()[0]
+                if hashlib.sha256(asset.read_bytes()).hexdigest() != expected_hash:
+                    raise ValueError(f"FLF-003 checksum mismatch: {asset.name}")
+            ev = read_json(CONTENT / "downloads" / "safetensors-integrity-evidence.json")
+            if ev.get("lab") != "FLF-003" or ev.get("release") != "0.1.0-experimental":
+                raise ValueError("FLF-003 evidence metadata mismatch")
+            if ev.get("measurements", {}).get("changed_weight_elements", 0) <= 0:
+                raise ValueError("Missing FLF-003 measured weight difference")
+            write(f"labs/{slug}", (SOURCE / "safetensors-detail.html").read_text(encoding="utf-8"))
+            continue
         bundle = CONTENT / "downloads" / lab["bundle"]
         expected = bundle.with_suffix(".zip.sha256").read_text(encoding="ascii").split()[0]
         if hashlib.sha256(bundle.read_bytes()).hexdigest() != expected:

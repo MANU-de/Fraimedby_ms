@@ -65,12 +65,36 @@
   },
   {
     "slug": "safetensors-backdoors",
-    "title": "Steganographic Backdoors in SafeTensors Weights",
+    "title": "Steganographic Signals in SafeTensors Weights",
+    "status": "Experimental",
     "topics": [
-      "Weights Auditing"
+      "Weights Auditing",
+      "Model Safety"
     ],
-    "status": "Planned",
-    "summary": "Research concept in the roadmap."
+    "summary": "A paper and reproducible lab on benign low-bit changes, SafeTensors integrity, and the limits of prediction-only checks.",
+    "version": "0.1.0",
+    "minutes": 12,
+    "verifiedOn": "2026-11-28 (experimental pilot)",
+    "testedOn": "Python 3.13 / CPU; synthetic fixture",
+    "prerequisites": "Python 3.10+; PyTorch, NumPy, SafeTensors",
+    "bundle": "safetensors-integrity-0.1.0.zip",
+    "paper": "FLF-003_SafeTensors_Weight_Integrity_White_Paper_v0.1.0.pdf",
+    "command": "python -m flf003_lab verify",
+    "verificationRun": "",
+    "cases": [
+      [
+        "Can metadata change without weight changes?",
+        "Yes; tensors remain identical while file hashes differ."
+      ],
+      [
+        "Can low-bit changes leave a small prediction suite unchanged?",
+        "In this synthetic fixture, all 512 baseline and modified predictions agreed."
+      ],
+      [
+        "Does this prove a hidden behavioral backdoor?",
+        "No; there is no malicious trigger or behavior-changing payload."
+      ]
+    ]
   },
   {
     "slug": "adversarial-tokens",

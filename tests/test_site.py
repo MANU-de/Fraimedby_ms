@@ -69,8 +69,12 @@ class SiteTests(unittest.TestCase):
     def test_ready_and_planned_content(self):
         home = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertEqual(home.count('data-topics='), 7)
-        self.assertEqual(home.count('data-status="Planned"'), 5)
+        self.assertEqual(home.count('data-status="Planned"'), 4)
         self.assertNotIn("npx frameby", home)
+        self.assertIn("PAPER &amp; LAB", home)
+        flf003 = (DIST / "labs/safetensors-backdoors/index.html").read_text(encoding="utf-8")
+        self.assertIn("Synthetic fixtures only", flf003)
+        self.assertIn("Download lab ZIP", flf003)
         lab = (DIST / "labs/authority-boundaries/index.html").read_text(encoding="utf-8")
         self.assertEqual(lab.count("<details>"), 3)
         self.assertIn("Report a reproduction", lab)
