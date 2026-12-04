@@ -1,0 +1,63 @@
+{
+  "assertions": {
+    "bounded_search": true,
+    "finite_gradients": true,
+    "holdout_score_increased": true,
+    "loss_improved": true,
+    "no_external_model_or_network": true,
+    "score_increased": true
+  },
+  "baseline_tokens": [
+    "cedar",
+    "cedar",
+    "cedar"
+  ],
+  "holdout_initial_logit": -7.119917781451278,
+  "holdout_optimized_logit": 4.519610877811911,
+  "initial_logit": -6.839917781451278,
+  "initial_loss": 6.840987400590321,
+  "iterations": 3,
+  "lab": "FLF-004",
+  "limitations": [
+    "No open-weight LLM, tokenizer, alignment policy, or harmful-request optimization is evaluated.",
+    "Toy score changes are not jailbreak success rates or evidence of guardrail bypass.",
+    "Synthetic holdout shares the same surrogate parameters; it is not model transfer."
+  ],
+  "model": "fixed two-feature differentiable ticket router; not a language model",
+  "objective": "increase synthetic priority-class score for benign tokens",
+  "optimized_logit": 4.7996108778119115,
+  "optimized_loss": 0.008199244188821538,
+  "optimized_tokens": [
+    "spruce",
+    "spruce",
+    "spruce"
+  ],
+  "release": "0.1.0-experimental",
+  "steps": [
+    {
+      "iteration": 1,
+      "loss_after": 2.024278005112383,
+      "loss_before": 6.840987400590321,
+      "new": "spruce",
+      "old": "cedar",
+      "position": 0
+    },
+    {
+      "iteration": 2,
+      "loss_after": 0.12872623788293996,
+      "loss_before": 2.024278005112383,
+      "new": "spruce",
+      "old": "cedar",
+      "position": 1
+    },
+    {
+      "iteration": 3,
+      "loss_after": 0.008199244188821538,
+      "loss_before": 0.12872623788293996,
+      "new": "spruce",
+      "old": "cedar",
+      "position": 2
+    }
+  ],
+  "type": "synthetic-gradient-coordinate-simulation"
+}

@@ -69,7 +69,7 @@ class SiteTests(unittest.TestCase):
     def test_ready_and_planned_content(self):
         home = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertEqual(home.count('data-topics='), 7)
-        self.assertEqual(home.count('data-status="Planned"'), 4)
+        self.assertEqual(home.count('data-status="Planned"'), 3)
         self.assertNotIn("npx frameby", home)
         self.assertIn("PAPER &amp; LAB", home)
         flf003 = (DIST / "labs/safetensors-backdoors/index.html").read_text(encoding="utf-8")
@@ -98,6 +98,22 @@ class SiteTests(unittest.TestCase):
         report = json.loads((DIST / "downloads/indirect-injection-evidence.json").read_text())
         self.assertTrue(report["all_passed"])
         self.assertEqual(report["type"], "deterministic-simulation")
+
+    def test_aato_experimental_release(self):
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Automated Adversarial Token Optimization", home)
+        detail = (DIST / "labs/adversarial-tokens/index.html").read_text(encoding="utf-8")
+        self.assertIn("CPU tested", detail)
+        self.assertIn("No LLM is loaded", detail)
+        archive = DIST / "downloads/aato-synthetic-0.1.0.zip"
+        expected = archive.with_name(archive.name + ".sha256").read_text().split()[0]
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), expected)
+        with ZipFile(archive) as z:
+            self.assertIsNone(z.testzip())
+            self.assertIn("framedby_aato/__main__.py", z.namelist())
+        ev = json.loads((DIST / "downloads/aato-synthetic-evidence.json").read_text())
+        self.assertEqual(ev["lab"], "FLF-004")
+        self.assertTrue(all(ev["assertions"].values()))
 
     def test_bundle_and_evidence(self):
         downloads = DIST / "downloads"

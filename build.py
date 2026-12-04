@@ -126,6 +126,16 @@ def build():
                 raise ValueError("Missing FLF-003 measured weight difference")
             write(f"labs/{slug}", (SOURCE / "safetensors-detail.html").read_text(encoding="utf-8"))
             continue
+        if slug == "adversarial-tokens":
+            bundle_file = CONTENT / "downloads" / lab["bundle"]
+            expected_file = bundle_file.with_name(bundle_file.name + ".sha256")
+            if hashlib.sha256(bundle_file.read_bytes()).hexdigest() != expected_file.read_text(encoding="ascii").split()[0]:
+                raise ValueError("FLF-004 checksum mismatch")
+            ev = read_json(CONTENT / "downloads" / "aato-synthetic-evidence.json")
+            if ev.get("lab") != "FLF-004" or ev.get("release") != "0.1.0-experimental" or not all(ev.get("assertions", {}).values()):
+                raise ValueError("FLF-004 evidence metadata/assertions mismatch")
+            write(f"labs/{slug}", (SOURCE / "aato-detail.html").read_text(encoding="utf-8"))
+            continue
         bundle = CONTENT / "downloads" / lab["bundle"]
         expected = bundle.with_suffix(".zip.sha256").read_text(encoding="ascii").split()[0]
         if hashlib.sha256(bundle.read_bytes()).hexdigest() != expected:

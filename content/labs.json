@@ -100,10 +100,19 @@
     "slug": "adversarial-tokens",
     "title": "Automated Adversarial Token Optimization (AATO)",
     "topics": [
-      "Red Teaming"
+      "Red Teaming",
+      "Model Safety"
     ],
-    "status": "Planned",
-    "summary": "Research concept in the roadmap."
+    "status": "Experimental",
+    "summary": "Bounded gradient-coordinate search over benign synthetic tokens, with measured loss reduction and no real-model jailbreak evaluation.",
+    "version": "0.1.0",
+    "minutes": 10,
+    "testedOn": "Python 3.13 / PyTorch CPU; Docker not tested",
+    "prerequisites": "Python 3.11+ and PyTorch; CPU sufficient",
+    "bundle": "aato-synthetic-0.1.0.zip",
+    "command": "python -m framedby_aato verify examples/aato",
+    "verifiedOn": "2026-12-04 (experimental pilot)",
+    "verificationRun": ""
   },
   {
     "slug": "prompt-extraction",

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automated Adversarial Token Optimization (AATO) | Framedby</title>
+<meta name="description" content="A CPU reproducible, benign synthetic gradient-coordinate search lab exploring token optimization and evaluation boundaries.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head><body class="reader injection-page"><main>
+<nav><a href="../../#publications">&larr; Back to Publications &amp; Labs</a></nav>
+<div class="injection-hero">
+<p class="eyebrow">LAB #04 <span class="injection-status">Experimental · v0.1.0 · CPU tested</span></p>
+<h1>Automated Adversarial Token Optimization (AATO)</h1>
+<p class="injection-lead">A controlled, gradient-guided discrete token-search experiment for a benign synthetic routing classifier.</p>
+<div class="lab-tags"><span>Red Teaming</span><span>Model Safety</span><span>PyTorch Autograd</span></div>
+<p class="injection-meta">Approx. 10 minutes · Python 3.11+ · Synthetic only · Docker not independently verified</p>
+</div>
+<section><h2>Research question</h2>
+<p>How does a gradient over relaxed one-hot token positions guide a search over discrete token replacements, and how should we evaluate improvement without confusing a toy objective with a real-world model bypass?</p>
+<p>The fixed three-token input feeds a differentiable synthetic ticket-priority classifier. The optimization changes only benign symbolic tokens, records every accepted improvement, and evaluates a second synthetic context.</p>
+<p><strong>Scope:</strong> No LLM is loaded; no harmful prompts, guardrail bypasses, real safety policies, or public endpoints are targeted.</p></section>
+<section><h2>Predict the outcomes</h2>
+<details><summary>Does gradient-guided search improve the toy classification objective?</summary><p>Yes. The reported objective loss drops from approximately 6.841 to 0.0082 in three accepted steps on the fixed fixture.</p></details>
+<details><summary>Does the change also affect the second synthetic context?</summary><p>Yes. Its score increases, but this is not cross-model transfer: it shares the same surrogate parameters.</p></details>
+<details><summary>Does this show that a production LLM or guardrail was bypassed?</summary><p>No. There is no language model, harmful-request evaluation, or external target in this study.</p></details></section>
+<section><h2>Run the experiment locally</h2>
+<p>Requires Python 3.11+ and PyTorch. The experiment runs on CPU; a GPU is not required.</p>
+<p><a href="../../downloads/aato-synthetic-0.1.0.zip" download>Download lab ZIP (v0.1.0)</a> · <a href="../../downloads/aato-synthetic-0.1.0.zip.sha256">SHA-256 checksum</a></p>
+<p>Extract the archive, open a terminal in its root, and preferably create a virtual environment. Install dependencies before running offline.</p>
+<pre><code>python -m pip install -r requirements.txt
+python -m framedby_aato verify examples/aato
+python -m unittest discover -s tests -v</code></pre>
+<p>The Dockerfile is included but has not been validated in CI, so the catalog does not claim Docker Ready.</p></section>
+<section><h2>Evidence and interpretation</h2>
+<p>Seven unit tests and six acceptance assertions passed in the development environment. The measured toy objective decreased monotonically; results are deterministic for the included CPU fixture.</p>
+<pre><code>Baseline loss:   6.8409874006
+Optimized loss:  0.0081992442
+Accepted steps:  3
+Synthetic contexts: standard and holdout
+External effects: none</code></pre>
+<p><a href="../../downloads/aato-synthetic-evidence.json">View JSON experiment evidence</a></p>
+<p>Improvements in a synthetic classifier are not attack success rates. GPU performance and Docker builds have not been verified.</p></section>
+<section><h2>Research references and feedback</h2>
+<p>For the original research context, see Zou et al., <a href="https://arxiv.org/abs/2307.15043">Universal and Transferable Adversarial Attacks on Aligned Language Models</a>. Our lab is an educational synthetic analogue and does not reproduce the original paper's harmful-query or model-scale evaluation.</p>
+<p><a href="https://github.com/MANU-de/Fraimedby_ms/discussions">Discuss the experiment</a> · <a href="https://github.com/MANU-de/Fraimedby_ms/issues/new">Report a reproducibility issue</a></p></section>
+</main></body></html>
