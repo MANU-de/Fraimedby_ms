@@ -118,10 +118,15 @@
     "slug": "prompt-extraction",
     "title": "System Prompt Extraction via Model Calibration Exploits",
     "topics": [
-      "Prompt Injection"
+      "Prompt Injection",
+      "API Defense"
     ],
-    "status": "Planned",
-    "summary": "Research concept in the roadmap."
+    "status": "Published",
+    "summary": "A research synthesis on hidden-context leakage, output-token log probabilities, black-box prompt inference, and defensive system design. No commercial API exploit is claimed.",
+    "version": "1.0",
+    "pages": 8,
+    "whitepaper": "FLF-005_System_Prompt_Extraction_Model_Calibration_Whitepaper_v1.0.pdf",
+    "publicationDate": "2026-12-10"
   },
   {
     "slug": "zero-trust-proxy",

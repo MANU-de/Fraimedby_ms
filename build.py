@@ -47,6 +47,20 @@ def https(value):
 
 
 def card(lab, number):
+    if lab.get("whitepaper"):
+        tags = "".join(f'<span>{text(tag)}</span>' for tag in lab["topics"])
+        return (
+            f'<article data-topics="{text("|".join(lab["topics"]))}" class="framedby-lab-card framedby-paper-card">'
+            '<div class="framedby-lab-top"><span class="framedby-lab-number">WHITEPAPER</span>'
+            '<span class="framedby-lab-status" data-status="Published">PDF Research Paper</span></div>'
+            f'<h3 class="framedby-lab-title">{text(lab["title"])}</h3>'
+            f'<p class="framedby-lab-summary">{text(lab["summary"])}</p>'
+            f'<div class="framedby-lab-tags">{tags}</div>'
+            '<div class="framedby-lab-bottom">'
+            f'<span class="framedby-lab-runtime">{int(lab["pages"])} Pages PDF</span>'
+            f'<a class="framedby-lab-cta" href="labs/{text(lab["slug"])}/">Read Paper &rarr;</a>'
+            '</div></article>'
+        )
     if lab.get("paper"):
         tags = "".join(f'<span>{text(tag)}</span>' for tag in lab["topics"])
         return (
@@ -89,7 +103,7 @@ def build():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in slugs:
             raise ValueError(f"Invalid or duplicate slug: {slug}")
         slugs.add(slug)
-        if lab["status"] not in {"Planned", "Experimental", "Verified"}:
+        if lab["status"] not in {"Planned", "Experimental", "Verified", "Published"}:
             raise ValueError(f"Invalid status: {lab['status']}")
     repo = site["repository"]
     if repo and not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
@@ -108,9 +122,21 @@ def build():
         "filters": filters, "cards": "".join(card(lab, i) for i, lab in enumerate(labs, 1)),
     }))
     for lab in labs:
+        slug = lab["slug"]
+        if lab.get("whitepaper"):
+            pdf_file = CONTENT / "downloads" / lab["whitepaper"]
+            digest_file = pdf_file.with_name(pdf_file.name + ".sha256")
+            expected = digest_file.read_text(encoding="ascii").split()[0]
+            if hashlib.sha256(pdf_file.read_bytes()).hexdigest() != expected:
+                raise ValueError(f"Whitepaper checksum mismatch: {pdf_file.name}")
+            write(f"labs/{slug}", render((SOURCE / "prompt-extraction-detail.html").read_text(encoding="utf-8"), {
+                "title": text(lab["title"]), "summary": text(lab["summary"]),
+                "whitepaper": text(lab["whitepaper"]), "version": text(lab["version"]),
+                "pages": text(lab["pages"]), "publicationDate": text(lab["publicationDate"]),
+            }))
+            continue
         if not lab.get("bundle"):
             continue
-        slug = lab["slug"]
         if lab.get("paper"):
             bundle_file = CONTENT / "downloads" / lab["bundle"]
             paper_file = CONTENT / "downloads" / lab["paper"]

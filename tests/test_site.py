@@ -69,7 +69,7 @@ class SiteTests(unittest.TestCase):
     def test_ready_and_planned_content(self):
         home = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertEqual(home.count('data-topics='), 7)
-        self.assertEqual(home.count('data-status="Planned"'), 3)
+        self.assertEqual(home.count('data-status="Planned"'), 2)
         self.assertNotIn("npx frameby", home)
         self.assertIn("PAPER &amp; LAB", home)
         flf003 = (DIST / "labs/safetensors-backdoors/index.html").read_text(encoding="utf-8")
@@ -80,6 +80,18 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Report a reproduction", lab)
         self.assertIn("CI evidence", lab)
         self.assertIn("Reading, downloading, and running the lab are free.", (DIST / "support/index.html").read_text(encoding="utf-8"))
+
+    def test_whitepaper_only_release(self):
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn("WHITEPAPER", home)
+        self.assertIn("8 Pages PDF", home)
+        detail = (DIST / "labs/prompt-extraction/index.html").read_text(encoding="utf-8")
+        self.assertIn("Read or download the white paper", detail)
+        pdf = DIST / "downloads/FLF-005_System_Prompt_Extraction_Model_Calibration_Whitepaper_v1.0.pdf"
+        self.assertTrue(pdf.is_file())
+        self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
+        expected = pdf.with_name(pdf.name + ".sha256").read_text(encoding="ascii").split()[0]
+        self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), expected)
 
     def test_indirect_injection_experiment(self):
         page = (DIST / "labs/indirect-injection/index.html").read_text(encoding="utf-8")

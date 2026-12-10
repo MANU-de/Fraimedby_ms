@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{summary}}">
+<title>{{title}} | Framedby Whitepaper</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.paper-hero {background:radial-gradient(circle at 100% 0%,rgba(249,115,22,.20),transparent 60%),#171114;border:1px solid rgba(249,115,22,.5);padding:clamp(1.4rem,4vw,2.4rem);border-radius:1.45rem;margin-top:1.5rem}
+.paper-label {color:#fb923c;letter-spacing:.11em;font:700 .83rem/1.4 monospace}
+.paper-lead {font-size:1.06rem;color:#c4c4ca;line-height:1.7}
+.paper-meta {color:#a1a1aa;font-size:.85rem}
+.paper-button {display:inline-flex;align-items:center;margin:.7rem 0;padding:.85rem 1.2rem;background:#f97316;color:#fff!important;font-weight:700;text-decoration:none;border-radius:.75rem}
+.paper-button:hover {background:#ea580c}
+.paper-card {border:1px solid #3f3f46;border-radius:1rem;padding:1.1rem;background:#17171b;margin-block:1.25rem}
+</style>
+</head>
+<body class="reader">
+<main>
+<nav aria-label="Breadcrumb"><a href="../../#publications">&larr; Back to Publications &amp; Labs</a></nav>
+<section class="paper-hero">
+<p class="paper-label">WHITEPAPER / FLF-005</p>
+<h1>{{title}}</h1>
+<p class="paper-lead">{{summary}}</p>
+<p class="paper-meta">Research synthesis · {{pages}} pages · Version {{version}} · {{publicationDate}}</p>
+<a class="paper-button" href="../../downloads/{{whitepaper}}" download>Download free PDF &rarr;</a>
+<p class="paper-meta"><a href="../../downloads/{{whitepaper}}.sha256">SHA-256 checksum</a> · No code or executable lab is included with this publication.</p>
+</section>
+<section aria-labelledby="abstract"><h2 id="abstract">About the research</h2>
+<p>This paper examines hidden system-prompt exposure through behavioral observations and output-token probability metadata. It distinguishes published black-box prompt inversion from hypothesized probability side channels and discusses defensible evaluation methods and architectural mitigations.</p>
+<p>The paper is a literature-based security analysis. It does <strong>not</strong> demonstrate a successful extraction against a commercial API or include exploit tooling.</p>
+</section>
+<section class="paper-card" aria-labelledby="download"><h2 id="download">Read or download the white paper</h2>
+<p>Download the eight-page PDF to review the threat model, existing research, security controls, limitations, and cited sources.</p>
+<p><a href="../../downloads/{{whitepaper}}">Open PDF in browser</a></p>
+<p><strong>Research topics:</strong> Prompt Injection · API Defense · Hidden Context Exposure</p>
+</section>
+<section aria-labelledby="feedback"><h2 id="feedback">Research feedback</h2>
+<p>Questions, corrections, suggested papers, and defensive engineering perspectives are welcome. No access to confidential systems is required.</p>
+<p><a href="https://github.com/MANU-de/Fraimedby_ms/discussions">Discuss the white paper on GitHub</a></p>
+</section>
+</main>
+</body>
+</html>
